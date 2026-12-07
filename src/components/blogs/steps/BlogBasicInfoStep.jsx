@@ -76,6 +76,10 @@ export default function BlogBasicInfoStep({ form, setForm }) {
         </Field>
       </div>
 
+      <Field label="Feature Image Alt Text" hint="Describe the feature image for accessibility & SEO">
+        <Input value={form.imageAlt || ""} onChange={(e) => set("imageAlt", e.target.value)} placeholder="Descriptive alt text for the blog cover image" />
+      </Field>
+
       <Field>
         <Checkbox checked={!!form.isPublished} onChange={(e) => set("isPublished", e.target.checked)} label="Published (visible on the public site)" />
       </Field>

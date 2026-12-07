@@ -29,9 +29,12 @@ const EMPTY_FORM = {
 
   // Feature image
   featureImage: null,
+  imageAlt: "",
 
   readTime: "",
   publishedAt: "",
+
+  faqs: [],
 
   eyebrow: "",
   takeaways: [],
@@ -105,6 +108,8 @@ export default function BlogForm() {
 
       // Existing Cloudinary URL remains a string
       featureImage: p.featureImage || null,
+      imageAlt: p.imageAlt || "",
+      faqs: Array.isArray(p.faqs) ? p.faqs : [],
 
       takeaways: Array.isArray(p.takeaways)
         ? p.takeaways
@@ -200,6 +205,16 @@ export default function BlogForm() {
       formData.append(
         "author",
         form.author || "JJC Systems"
+      );
+
+      formData.append(
+        "imageAlt",
+        form.imageAlt || ""
+      );
+
+      formData.append(
+        "faqs",
+        JSON.stringify((form.faqs || []).filter((f) => f?.question?.trim() && f?.answer?.trim()))
       );
 
       /* ---------------- SEO ---------------- */

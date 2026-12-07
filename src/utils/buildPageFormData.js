@@ -4,17 +4,35 @@
  string, plus a raw `heroImage` file field — see
  pageController.js parseJsonFields / PAGE_JSON_FIELDS).
 
- NOTE: only hero.image is wired up as a real file upload here,
- matching the backend's uploadImage.fields([{name:"heroImage"}]).
- If overview.image also needs file upload support, add a second
- multer field on the backend (e.g. "overviewImage") and mirror
- the same extraction logic below for `overview`.
+ Keys the backend either computes itself or doesn't have in the
+ Page schema are skipped, so GET -> edit -> PUT never sends
+ read-only / derived data back.
 ================================================================ */
+
+const IGNORED_KEYS = new Set([
+  "_id",
+  "__v",
+  "id",
+  "type",            // fixed by the route (/pages/:type)
+  "createdAt",
+  "updatedAt",
+  "category",        // backend derives it from subCategory
+  "urlPath",         // backend derives it from slug
+  "overview",        // legacy: not in the Page schema
+  "deliveryProcess", // legacy: not in the Page schema
+  // read-only extras returned by GET /pages/:type/:slug
+  "subCategoryName",
+  "categoryName",
+  "categorySlug",
+  "groupName",
+  "groupSlug",
+]);
 
 export function buildPageFormData(form) {
   const fd = new FormData();
 
   Object.entries(form).forEach(([key, value]) => {
+    if (IGNORED_KEYS.has(key)) return;
 
     if (key === "hero") {
       const { image, ...rest } = value || {};
